@@ -3,24 +3,26 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>The Fang Farm</title>
+        <title><%= item.name %> | <%= brandName %></title>
         <meta
             name="description"
-            content="View <%= item.name %> at The Fang Farm."
+            content="Shop <%= item.name %> from <%= brandName %>."
         />
+
         <!-- open graph card -->
-        <meta property="og:title" content="<%= item.name %>" />
         <meta property="og:type" content="website" />
-        <meta
-            property="og:url"
-            content="thefangfarm.com/catalog/item/<%= item.id %>"
-        />
+        <meta property="og:title" content="<%= item.name %>" />
+        <meta property="og:site_name" content="<%= brandDomain %>" />
         <meta property="og:image" content="<%= item.primaryImage.url %>" />
         <meta
-            property="og:description"
-            content="View <%= item.name %> at The Fang Farm."
+            property="og:url"
+            content="<%= brandDomain %>/catalog/item/<%= item.id %>"
         />
-        <meta property="og:site_name" content="thefangfarm.com" />
+        <meta
+            property="og:description"
+            content="Shop <%= item.name %> from <%= brandName %>."
+        />
+        
         <!-- styles -->
         <link rel="stylesheet" href="<%= themeCss %>">
         <link rel="stylesheet" href="/styles/catalog-item.css">
@@ -125,7 +127,7 @@
                     <h2 id="h2-related-items">Related</h2>
                     <ul id="related-list" aria-labelledby="h2-related-items">
                         <% relatedItems.forEach(relatedItem => { %>
-                        <li id=<%= item.id %>  class="catalog-item">
+                        <li id="<%= item.id %>"  class="catalog-item">
                             <p>
                                 <span class="item-name"><%= relatedItem.name %></span>
                                 <data class="item-price" value="<%= relatedItem.variations[0].itemVariationData.priceMoney.amount %> "><%= relatedItem.variations[0].itemVariationData.priceMoney.amount %></data>

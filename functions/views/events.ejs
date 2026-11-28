@@ -3,15 +3,17 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>The Fang Farm</title>
-        <meta name="description" content="" />
+        <title>Upcoming Events | <%= brandName %></title>
+        <meta name="description" content="View upcoming events with <%= brandName %>." />
+        
         <!-- open graph card -->
-        <meta property="og:title" content="" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="" />
-        <meta property="og:image" content="" />
-        <meta property="og:description" content="" />
-        <meta property="og:site_name" content="" />
+        <meta property="og:title" content="<%= brandName %>" />
+        <meta property="og:site_name" content="<%= brandDomain %>" />
+        <meta property="og:url" content="<%= brandDomain %>/events" />
+        <meta property="og:image" content="<%= brandDomain %>/images/<%= brand %>/og-image.jpg" />
+        <meta property="og:description" content="View upcoming events with <%= brandName %>." />
+        
         <!-- styles -->
         <link rel="stylesheet" href="<%= themeCss %>">
         <link rel="stylesheet" href="/styles/events.css">

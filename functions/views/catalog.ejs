@@ -3,15 +3,26 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>The Fang Farm</title>
-        <meta name="description" content="Shop all inverts and plants from The Fang Farm." />
+        <title><%= categoryName || "All Items" %> | <%= brandName %></title>
+        <meta
+            name="description"
+            content="Shop <%= categoryName || "all items" %> from <%= brandName %>."
+        />
+
         <!-- open graph card -->
-        <meta property="og:title" content="The Fang Farm Catalog" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="thefangfarm.com/catalog" />
-        <!-- TODO <meta property="og:image" content="" /> -->
-        <meta property="og:description" content="Shop all inverts and plants from The Fang Farm." />
-        <meta property="og:site_name" content="thefangfarm.com" />
+        <meta property="og:title" content="<%= categoryName || "All Items" %> | <%= brandName %>" />
+        <meta property="og:site_name" content="<%= brandDomain %>" />
+        <meta property="og:image" content="<%= brandDomain %>/images/<%= brand %>/og-image.jpg" />
+        <meta
+            property="og:url"
+            content="<%= brandDomain %>/<%= categoryName ? `catalog/${encodeURI(categoryName)}` : "catalog" %>"
+        />
+        <meta
+            property="og:description"
+            content="Shop <%= categoryName || "all items" %> from <%= brandName %>."
+        />
+        
         <!-- styles -->
         <link rel="stylesheet" href="<%= themeCss %>">
         <link rel="stylesheet" href="/styles/catalog.css">
@@ -21,7 +32,7 @@
         <%- include("modules/global-header")  %> 
         <main>
             <header>
-                <h1 class="brand-font display"><%= categoryName || "All Items" %> </h1>
+                <h1 class="brand-font display"><%= categoryName || "All Items" %></h1>
                 <form id="catalog-filter-form">
                     <label>
                         <span>Search</span>
@@ -51,7 +62,7 @@
                             <data class="item-price" value="<%= item.variations[0].itemVariationData.priceMoney.amount %> "><%= item.variations[0].itemVariationData.priceMoney.amount %></data>
                         </p>
                         <a href="/catalog/item/<%= item.id %>" class="btn btn-secondary">Buying Options</a>
-                        <img src="<%= item.primaryImage.url %>" alt="<%= item.name %>" load="lazy">
+                        <img src="<%= item.primaryImage.url %>" alt="<%= item.name %>" loading="lazy">
                     </li>
                 <% }); %>
             </ol>

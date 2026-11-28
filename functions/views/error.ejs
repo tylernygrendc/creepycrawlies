@@ -3,13 +3,13 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>The Fang Farm</title>
+        <title>Error | <%= brandName %></title>
         <!-- styles -->
-        <link rel="stylesheet" href="<%= themeCss %>">
+        <link rel="stylesheet" href="<%= themeCss %>" />
         <link rel="stylesheet" href="/styles/error.css" />
     </head>
     <body>
-        <h1>
+        <h1 class="brand-font">
             Error <%= typeof status !== 'undefined' && status ? status : '' %>
         </h1>
         <p><%= error %></p>

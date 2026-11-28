@@ -3,17 +3,22 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>The Fang Farm</title>
+        <title>Order Confirmation | <%= brandName %></title>
         <meta name="description" content="Thank you for your order!" />
+
         <!-- open graph card -->
-        <meta property="og:title" content="The Fang Farm" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="thefangfarm.com/confirmation" />
-        <meta property="og:image" content="" />
+        <meta property="og:title" content="<%= brandName %>" />
+        <meta property="og:site_name" content="<%= brandDomain %>" />
+        <meta property="og:url" content="<%= brandDomain %>/confirmation" />
+        <meta
+            property="og:image"
+            content="<%= brandDomain %>/images/<%= brand %>/og-image.jpg"
+        />
         <meta property="og:description" content="Thank you for your order!" />
-        <meta property="og:site_name" content="thefangfarm.com" />
+
         <!-- styles -->
-        <link rel="stylesheet" href="<%= themeCss %>">
+        <link rel="stylesheet" href="<%= themeCss %>" />
     </head>
     <body>
         <%- include("modules/global-nav") %> <%-
