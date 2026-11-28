@@ -1,190 +1,3 @@
-:root {
-  /* Backgrounds */
-  --bg-primary: #12160f;
-  --bg-secondary: #1b2217;
-  --bg-elevated: #242d1f;
-  /* Text */
-  --text-primary: #f1f5f1;
-  --text-secondary: #9da896;
-  /* Primary Accents */
-  --color-primary: #8ca96b;
-  --color-primary-dark: #657e4c;
-  --color-primary-glow: rgba(140, 169, 107, 0.15);
-  /* Secondary & Highlight */
-  --color-secondary: #f472b6;
-  --color-secondary-highlight: #d946ef;
-  /* UI Feedback */
-  --border-color: rgba(140, 169, 107, 0.12);
-}
-
-*:focus {
-  outline: none;
-}
-
-*:focus-visible {
-  border-radius: 2px;
-  outline: 2px solid var(--color-secondary);
-  outline-offset: 2px;
-  transition: outline-offset 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-}
-
-input[type=checkbox] {
-  accent-color: var(--color-secondary);
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-input[type=radio] {
-  accent-color: var(--color-secondary);
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-fieldset:has(input[type=radio]:checked) label:has(input:not(:checked)) > * {
-  opacity: 0.6;
-}
-
-input[type=range] {
-  accent-color: var(--color-secondary);
-  width: 200px;
-}
-
-progress {
-  accent-color: var(--color-secondary);
-  width: 200px;
-  height: 12px;
-}
-
-@font-face {
-  font-family: "Metal Mania";
-  src: url("../fonts/MetalMania-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-/* 2. Android Fallback (Roboto) */
-@font-face {
-  font-family: "Metal Mania Fallback Android";
-  src: local("Roboto"), local("Roboto-Regular");
-  size-adjust: 117.2%;
-  ascent-override: 93.8%;
-  descent-override: 29.4%;
-  line-gap-override: 0%;
-}
-/* 3. Windows & Apple Fallback (Arial) */
-@font-face {
-  font-family: "Metal Mania Fallback Arial";
-  src: local("Arial"), local("ArialMT");
-  size-adjust: 116.76%;
-  ascent-override: 94.24%;
-  descent-override: 29.59%;
-  line-gap-override: 0%;
-}
-.metal {
-  font-family: "Metal Mania", "Metal Mania Fallback Android", "Metal Mania Fallback Arial", serif;
-}
-
-@font-face {
-  font-family: "Material Symbols";
-  src: url("../fonts/material-symbols.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 700;
-  font-display: block;
-}
-.icon {
-  font-family: "Material Symbols" !important;
-  font-weight: normal;
-  font-style: normal;
-  font-size: 24px !important;
-  line-height: 1;
-  display: inline-block;
-  text-transform: none;
-  letter-spacing: normal;
-  word-wrap: normal;
-  white-space: nowrap;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "liga";
-}
-
-@font-face {
-  font-family: "Cabin";
-  src: url("../fonts/Cabin-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cabin";
-  src: url("../fonts/Cabin-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cabin";
-  src: url("../fonts/Cabin-Italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-/* 1. Windows Fallback */
-@font-face {
-  font-family: "Cabin Fallback Arial";
-  src: local("Arial");
-  size-adjust: 94.49%;
-  ascent-override: 102.13%;
-  descent-override: 26.46%;
-  line-gap-override: 0%;
-}
-/* 2. macOS Fallback */
-@font-face {
-  font-family: "Cabin Fallback Helvetica";
-  src: local("Helvetica");
-  size-adjust: 98.41%;
-  ascent-override: 98.06%;
-  descent-override: 25.4%;
-  line-gap-override: 0%;
-}
-/* 3. iOS Fallback (San Francisco) */
-@font-face {
-  font-family: "Cabin Fallback iOS";
-  src: local("-apple-system"), local("BlinkMacSystemFont");
-  size-adjust: 98.11%;
-  ascent-override: 97.85%;
-  descent-override: 25.48%;
-  line-gap-override: 0%;
-}
-/* 4. Android Fallback (Roboto) */
-@font-face {
-  font-family: "Cabin Fallback Android";
-  src: local("Roboto"), local("Roboto-Regular");
-  size-adjust: 94.88%;
-  ascent-override: 101.71%;
-  descent-override: 26.35%;
-  line-gap-override: 0%;
-}
-/* 5. Linux Fallback */
-@font-face {
-  font-family: "Cabin Fallback Linux";
-  src: local("Liberation Sans");
-  size-adjust: 95.34%;
-  ascent-override: 101.22%;
-  descent-override: 26.22%;
-  line-gap-override: 0%;
-}
-body,
-.cabin {
-  font-family: "Cabin", "Cabin Fallback iOS", "Cabin Fallback Android", "Cabin Fallback Arial", "Cabin Fallback Helvetica", "Cabin Fallback Linux", system-ui, sans-serif;
-}
-
 .display-large {
   font-size: 3.5625rem;
   line-height: 4rem;
@@ -363,6 +176,12 @@ svg {
   max-width: 100%;
 }
 
+img,
+picture,
+video {
+  object-fit: cover;
+}
+
 input,
 button,
 textarea,
@@ -387,8 +206,18 @@ h6 {
   isolation: isolate;
 }
 
+/* ==========================================================================
+   Button Mixins
+   ========================================================================== */
 /* Base Button Styling */
-.btn, main header details summary {
+/* Primary Button */
+/* Accent Button (Vibrant Pink/Magenta Gradient) */
+/* Secondary / Outline Button */
+/* Text Button */
+/* ==========================================================================
+   CSS Utility Classes
+   ========================================================================== */
+.btn {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -405,85 +234,179 @@ h6 {
   outline: none;
   box-sizing: border-box;
 }
+.btn:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+.btn:disabled, .btn.disabled {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
 
-/* Primary Button (Olive Theme) */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-sizing: border-box;
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+.btn-primary:disabled, .btn-primary.disabled {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
 .btn-primary {
   background-color: var(--color-primary);
   color: var(--bg-primary);
   border: 1px solid var(--color-primary);
-  box-shadow: 0 4px 12px var(--color-primary-glow);
 }
-
 .btn-primary:hover {
   background-color: var(--color-primary-dark);
   border-color: var(--color-primary-dark);
   color: var(--text-primary);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(140, 169, 107, 0.25);
+  transform: scale(1.025);
 }
-
 .btn-primary:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px var(--color-primary-glow);
+  transform: scale(1);
 }
 
-/* Accent Button (Vibrant Pink/Magenta Gradient) */
+.btn-accent {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-sizing: border-box;
+}
+.btn-accent:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+.btn-accent:disabled, .btn-accent.disabled {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
 .btn-accent {
   background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-highlight));
   color: var(--bg-primary);
   border: 1px solid transparent;
-  box-shadow: 0 4px 14px rgba(244, 114, 182, 0.25);
 }
-
 .btn-accent:hover {
   filter: brightness(1.1);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(217, 70, 239, 0.35);
+  transform: scale(1.025);
 }
-
 .btn-accent:active {
   transform: translateY(0);
   filter: brightness(0.95);
 }
 
-/* Secondary / Outline Button */
-.btn-secondary, main header details summary {
+.btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-sizing: border-box;
+}
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+.btn-secondary:disabled, .btn-secondary.disabled {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.btn-secondary {
   background-color: var(--bg-secondary);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
 }
-
-.btn-secondary:hover, main header details summary:hover {
+.btn-secondary:hover {
   background-color: var(--bg-elevated);
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
 .btn-text {
-  background-color: transparent;
-  color: var(--text-secondary);
-  border: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-sizing: border-box;
 }
-
-.btn-text:hover {
-  color: var(--text-primary);
-}
-
-/* Focus and Disabled States */
-.btn:focus-visible, main header details summary:focus-visible {
+.btn-text:focus-visible {
   outline: 2px solid var(--color-secondary);
   outline-offset: 2px;
 }
-
-.btn:disabled, main header details summary:disabled,
-.btn.disabled,
-main header details summary.disabled {
+.btn-text:disabled, .btn-text.disabled {
   cursor: not-allowed;
   transform: none !important;
   box-shadow: none !important;
 }
+.btn-text {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: none;
+}
+.btn-text:hover {
+  color: var(--text-primary);
+}
 
-/* Base Form Controls (Inputs & Textareas) */
+/* ==========================================================================
+   Form Control Mixins
+   ========================================================================== */
+/* Base Form Control (Inputs, Textareas, Selects) */
+/* Textarea Specifics */
+/* Custom Select Dropdown Styling */
+/* Label Helper Mixin */
+/* ==========================================================================
+   CSS Utility Classes
+   ========================================================================== */
 .form-control {
   width: 100%;
   padding: 0.75rem 1rem;
@@ -498,25 +421,117 @@ main header details summary.disabled {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   appearance: none;
 }
-
-/* Hover & Elevated States */
 .form-control:hover {
   background-color: var(--bg-elevated);
   border-color: rgba(140, 169, 107, 0.3);
 }
-
-/* Placeholder Styling */
 .form-control::placeholder {
   color: var(--text-secondary);
   opacity: 0.7;
 }
-
-/* Interactive Focus State (Olive glow with pink accent hint) */
 .form-control:focus {
   outline: none;
   background-color: var(--bg-elevated);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-glow), 0 0 8px rgba(244, 114, 182, 0.15);
+}
+.form-control.is-invalid {
+  border-color: var(--color-secondary);
+}
+.form-control:disabled, .form-control[readonly] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+}
+
+textarea.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  appearance: none;
+}
+textarea.form-control:hover {
+  background-color: var(--bg-elevated);
+  border-color: rgba(140, 169, 107, 0.3);
+}
+textarea.form-control::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+textarea.form-control:focus {
+  outline: none;
+  background-color: var(--bg-elevated);
+  border-color: var(--color-primary);
+}
+textarea.form-control.is-invalid {
+  border-color: var(--color-secondary);
+}
+textarea.form-control:disabled, textarea.form-control[readonly] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+}
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+select.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  appearance: none;
+}
+select.form-control:hover {
+  background-color: var(--bg-elevated);
+  border-color: rgba(140, 169, 107, 0.3);
+}
+select.form-control::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+select.form-control:focus {
+  outline: none;
+  background-color: var(--bg-elevated);
+  border-color: var(--color-primary);
+}
+select.form-control.is-invalid {
+  border-color: var(--color-secondary);
+}
+select.form-control:disabled, select.form-control[readonly] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--bg-primary);
+  border-color: var(--border-color);
+}
+select.form-control {
+  cursor: pointer;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238ca96b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+select.form-control option {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 label:has(.form-control) div,
@@ -526,42 +541,6 @@ label:has(.form-control) span {
   font-weight: 500;
   letter-spacing: 0.1px;
   margin-bottom: 4px;
-}
-
-/* Textarea Specifics */
-textarea.form-control {
-  min-height: 120px;
-  resize: vertical;
-}
-
-/* Custom Select Dropdown Styling */
-select.form-control {
-  cursor: pointer;
-  padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238ca96b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1rem;
-}
-
-select.form-control option {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
-}
-
-/* Validation & Feedback States */
-.form-control.is-invalid {
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
-}
-
-/* Disabled State */
-.form-control:disabled,
-.form-control[readonly] {
-  opacity: 0.55;
-  cursor: not-allowed;
-  background-color: var(--bg-primary);
-  border-color: var(--border-color);
 }
 
 /* Base Table */
@@ -647,7 +626,6 @@ tbody tr:last-child td {
   border: 1px solid var(--border-color);
   border-left: 4px solid var(--color-primary);
   border-radius: 8px;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 4px 10px -2px var(--color-primary-glow);
   font-size: 0.9rem;
   line-height: 1.4;
   animation: toast-slide-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -690,7 +668,6 @@ tbody tr:last-child td {
 /* Accent/Alert Variant */
 #toast .toast-item.toast-accent {
   border-left-color: var(--color-secondary);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 4px 10px -2px rgba(244, 114, 182, 0.15);
 }
 
 /* Entrance Animation */
@@ -729,7 +706,6 @@ tbody tr:last-child td {
   border-radius: 9999px;
   background-color: var(--color-primary);
   color: var(--bg-primary);
-  box-shadow: 0 0 8px var(--color-primary-glow);
   animation: badge-pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -741,7 +717,6 @@ tbody tr:last-child td {
   padding: 0;
   background-color: var(--color-secondary);
   border: 2px solid var(--bg-secondary);
-  box-shadow: 0 0 6px rgba(244, 114, 182, 0.4);
 }
 
 @keyframes badge-pop {
@@ -777,7 +752,6 @@ tbody tr:last-child td {
   background-color: var(--color-primary);
   color: var(--bg-primary);
   border: 1px solid var(--color-primary);
-  box-shadow: 0 4px 12px var(--color-primary-glow);
   transition: translate 0.2s ease;
 }
 #button-toggle-primary-navigation[aria-expanded=true] {
@@ -791,13 +765,11 @@ tbody tr:last-child td {
   background-color: var(--color-primary-dark);
   border-color: var(--color-primary-dark);
   color: var(--text-primary);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(140, 169, 107, 0.25);
+  transform: scale(1.025);
 }
 
 #button-toggle-primary-navigation:active {
   transform: translateY(0);
-  box-shadow: 0 2px 8px var(--color-primary-glow);
 }
 
 #nav-primary-navigation {
@@ -805,6 +777,8 @@ tbody tr:last-child td {
   position: fixed;
   inset: 0 auto 0 0;
   width: 280px;
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-secondary);
   border-right: 1px solid var(--border-color);
   padding: 0.75rem 0.5rem;
@@ -852,21 +826,31 @@ tbody tr:last-child td {
   color: var(--text-primary);
 }
 
-#nav-primary-navigation li > a:focus-visible {
-  outline: 2px solid var(--color-secondary);
-  outline-offset: -2px;
+#nav-primary-navigation > ul {
+  overflow-y: auto;
+  margin-bottom: 0;
 }
 
-#nav-primary-navigation li > a.active {
-  background-color: var(--color-primary-glow);
-  color: var(--color-primary);
-  font-weight: 600;
+#nav-primary-navigation .social-links {
+  flex-shrink: 0;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
 }
-
-#nav-primary-navigation li > a.active-accent {
-  background: linear-gradient(90deg, rgba(244, 114, 182, 0.15), rgba(217, 70, 239, 0.15));
-  color: var(--color-secondary);
-  font-weight: 600;
+#nav-primary-navigation .social-links a {
+  padding: 12px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+}
+#nav-primary-navigation .social-links a path {
+  fill: var(--text-secondary);
+}
+#nav-primary-navigation .social-links a:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+#nav-primary-navigation .social-links a:hover path {
+  fill: var(--text-primary);
 }
 
 #list-utilities {
@@ -945,8 +929,22 @@ tbody tr:last-child td {
 }
 
 #global-footer {
-  min-height: 200px;
+  width: 100%;
   padding-bottom: 64px;
+}
+#global-footer .content {
+  display: grid;
+  grid-template-columns: 1fr min-content;
+  margin: 0 auto;
+  padding: 16px;
+  gap: 16px;
+}
+#global-footer address {
+  line-height: 1.5;
+}
+#global-footer address strong {
+  font-size: 1.25em;
+  font-weight: normal;
 }
 
 main header {
@@ -963,6 +961,40 @@ main header details summary {
   position: relative;
   list-style: none;
   width: 100%;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-sizing: border-box;
+}
+main header details summary:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+main header details summary:disabled, main header details summary.disabled {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+main header details summary {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+main header details summary:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 main header details summary::after {
   content: "filter_list";
