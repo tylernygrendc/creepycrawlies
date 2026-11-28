@@ -5,7 +5,7 @@
 @use "_table";
 @use "_toast";
 @use "_badge";
-@use "_primary-nav";
+@use "_global-nav";
 @use "_global-header";
 @use "_global-footer";
 
@@ -15,21 +15,20 @@
     grid-template-rows: min-content min-content 1fr;
     justify-items: center;
     padding: 96px 10svw 16px 10svw;
+    margin-bottom: 2rem;
     gap: 0.5rem;
-    background:
-        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)) center/cover
-            no-repeat,
-        url("../images/spider/large.webp") center / cover no-repeat;
+
+    // background is defined inline
 
     p,
     h1,
-    nav {
+    ul {
         align-content: center;
         text-align: center;
     }
 }
 
-#hero nav ul {
+#call-to-action {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -37,4 +36,106 @@
 
 main > section {
     padding: 1rem;
+}
+
+.catalog-item {
+    width: max-content;
+    min-height: 320px;
+    display: grid;
+    grid-template:
+        "img" min-content
+        "p" max-content
+        "a" 1fr
+        / 1fr;
+
+    img {
+        grid-area: img;
+        aspect-ratio: 1 / 1;
+        border: 1px solid var(--border-color);
+    }
+
+    p {
+        grid-area: p;
+        display: grid;
+        padding: 8px 0;
+        gap: 4px;
+        .item-name {
+            @include typography.body-large;
+        }
+        .item-price {
+            @include typography.title-large;
+            &::before {
+                content: "From $ ";
+                @include typography.body-small;
+            }
+            &::after {
+                content: "  USD";
+                font-size: 0.5rem;
+            }
+        }
+    }
+
+    a {
+        grid-area: a;
+        white-space: nowrap;
+        margin-top: auto;
+    }
+}
+
+#featured-items,
+#recent-items {
+    padding-right: 0;
+    h2 {
+        @include typography.title-large;
+    }
+    ul {
+        height: min-content;
+        width: 100svw;
+        max-width: 100%;
+        min-height: 220px;
+        display: flex;
+        margin: 16px 0;
+        padding-bottom: 16px;
+        gap: 16px;
+        overflow-x: auto;
+    }
+}
+
+#about-us,
+#contact-us {
+    max-width: 840px;
+    margin: 1rem auto;
+    container-type: inline-size;
+    container-name: about;
+
+    article {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+
+        @container about (max-width: 600px) {
+            grid-template-columns: 1fr;
+        }
+
+        .text {
+            h2 {
+                margin-bottom: 1rem;
+            }
+            p {
+                margin: 1rem 0;
+                line-height: 1.5;
+            }
+        }
+
+        img {
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            min-height: 220px;
+        }
+
+        form {
+            display: grid;
+            gap: 0.5rem;
+        }
+    }
 }
