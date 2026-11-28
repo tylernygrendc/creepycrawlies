@@ -43,25 +43,24 @@ const brandDetectionMiddleware = (req, res, next) => {
     ).toLowerCase();
     const host = rawHost.split(":")[0];
 
-    // Determine brand: "podpro" vs "fangfarm"
-    if (host.includes("thepodpro") || host.includes("podpro")) {
-        req.brand = "podpro";
-    } else {
+    if (host.includes("thefangfarm")) {
         req.brand = "fangfarm";
+    } else {
+        req.brand = "fangfarm"; // TODO change to gorygarden before delpoyment
     }
 
     // Expose brand info and theme stylesheet to res.locals for EJS templates
     res.locals.brand = req.brand;
-    res.locals.isPodPro = req.brand === "podpro";
+    res.locals.isGoryGarden = req.brand === "gorygarden";
     res.locals.isFangFarm = req.brand === "fangfarm";
     res.locals.brandName =
-        req.brand === "podpro" ? "The Pod Pro" : "The Fang Farm";
+        req.brand === "fangfarm" ? "The Fang Farm" : "The Gory Garden";
     res.locals.brandDomain =
-        req.brand === "podpro" ? "thepodpro.org" : "thefangfarm.com";
+        req.brand === "fangfarm" ? "thefangfarm.com" : "thegorygarden.com";
     res.locals.themeCss =
-        req.brand === "podpro"
-            ? "/styles/theme-pod-pro.css"
-            : "/styles/theme-fang-farm.css";
+        req.brand === "fangfarm"
+            ? "/styles/theme-fang-farm.css"
+            : "/styles/theme-gory-garden.css";
 
     next();
 };
