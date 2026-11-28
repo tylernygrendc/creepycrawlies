@@ -15,9 +15,7 @@ router.get("/", async (req, res, next) => {
             "public, max-age=0, s-maxage=86400, stale-while-revalidate=600",
         ); // updates daily
 
-        const viewName =
-            req.brand === "podpro" ? "home-pod-pro" : "home-fang-farm";
-        res.render(viewName, {
+        res.render("home", {
             featuredItems: [],
         });
     } catch (error) {
@@ -223,6 +221,10 @@ router.get("/events/:eventId", async (req, res, next) => {
     } catch (error) {
         next(error);
     }
+});
+
+router.get("/bioactive", async (req, res, next) => {
+    res.render("bioactive");
 });
 
 export default router;

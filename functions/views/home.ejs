@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title><%= brandName %></title>
+        <meta 
+            name="description" 
+            content="Shop <%= isFangFarm ? "tarantulas" : "carnivorous plants" %> from <%= brandName %>."
+        />
+
+        <!-- open graph card -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="<%= brandName %>" />
+        <meta property="og:site_name" content="<%= brandDomain %>"/>
+        <meta property="og:image" content="<%= brandDomain %>/images/<%= brand %>/og-image.jpg" />
+        <meta property="og:url" content="<%= brandDomain %>" />
+        <meta
+            property="og:description"
+            content="Shop <%= isFangFarm ? "tarantulas" : "carnivorous plants" %> from <%= brandName %>."
+        />
+        
+        <!-- styles -->
+        <link rel="stylesheet" href="<%= themeCss %>">
+        <link rel="stylesheet" href="/styles/home.css">
+        <style>
+            #hero {
+                background: 
+                    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)) center / cover no-repeat,
+                    url("../images/<%= brand %>/hero.webp") center / cover no-repeat;
+            }
+        </style>
+    </head>
+    <body>
+        <%- include("modules/global-nav") %> 
+        <%- include("modules/global-header") %>
+        <main>
+            <header id="hero">
+                <p class="display brand-font"><%= brandName %></p>
+
+                <!-- h1 -->
+                <% if (isFangFarm) { %>
+                    <h1 class="title">Healthy, captive-bred invertebrates for building self-sustaining, bioactive ecosystems.</h1>
+                <% } else { %>
+                    <h1 class="title"></h1>
+                <% } %>
+
+
+                <ul id="call-to-action">
+                    <li>
+                        <% const featuredCategory = isFangFarm ? "Tarantulas" : "Carnivorous Plants" %> 
+                        <a class="btn btn-accent" href="/catalog/<%= encodeURI(featuredCategory) %>">Shop <%= featuredCategory%></a>
+                    </li>
+                    <li><a class="btn btn-text" href="/care-guides">Care Guides</a></li>
+                </ul>
+
+            </header>
+            <section id="about-us" aria-labelledby="heading-about-us">
+                <article>
+                <% if (isFangFarm) { %>
+                    <div class="text">
+                        <h2 id="heading-about-us">About Us</h2>
+                        <p>
+                            We offer an extensive collection of healthy, captive-bred tarantulas, millipedes, and springtails for creating self-sustaining <mark>bioactive</mark> ecosystems. No wild-caught garbage— just thriving animals for the serious invertebrate enthusiast. Whether you are building it yourself or want a turn-key solution, we're here to be your foundation for next-level care.
+                        </p>
+                        <a href="/bioactive" class="btn btn-secondary">
+                            <i class="icon">info</i>
+                            <span>What is Bioactive?</span>
+                        </a>
+                    </div>
+                    <img src="" alt="">
+                <% } else { %>
+                    <div class="text">
+                        <h2 id="heading-about-us">About Us</h2>
+                        <p>
+                            Our passion for the strange and predatory lives under its own weird flag. If it’s a specialized bug-eating plant meant to bring raw utility to your window sill or something just a tad unhinged... chances are, it’s a Gory Garden original. We offer all things carnivorous: specialized flora, custom soils, fertilizers, and more! Plus, check out our selection premium tropical plants, houseplants, and <mark>bioactive</mark> terrariums.
+                        </p>
+                        <a href="/bioactive" class="btn btn-secondary">
+                            <i class="icon">info</i>
+                            <span>What is Bioactive?</span>
+                        </a>
+                    </div>
+                    <img src="" alt="">
+                <% } %>
+                </article>
+            </section>
+            <section id="featured-items" aria-labelledby="heading-featured-items">
+                <h2 id="heading-featured-items">Featured</h2>
+                <ul id="list-featured-items">
+                    <% featuredItems.forEach(item => { %>
+                        <li>
+                            <p><%= item.name %></p>
+                            <a href="/catalog/item/<%= item.id %>" class="btn btn-secondary">Buying Options</a>
+                            <img src="<%= item.primaryImage.url %>" alt="<%= item.name %>" loading="lazy">
+                        </li>
+                    <% }); %> 
+                </ul>
+            </section>
+            <section id="recent-items" aria-labelledby="heading-recent-items" >
+                <h2 id="heading-recent-items">Recent</h2>
+                <ul id="list-recent-items"></ul>
+            </section>
+            <section id="contact-us" aria-label="contact us">
+                <article>
+                    <div class="text">
+                        <h2 id="heading-about-us">Let's chat.</h2>
+                        <p>
+                            No sales pressure, no commitments, and absolutely no gate-keeping. At the end of the day, we just want to spread the word and give our community a positive experience. We are always happy to share our passion and knowledge with you!
+                        </p>
+                    </div>
+                    <form aria-labelledby="heading-contact-us">
+                        <label>
+                            <div>Email</div>
+                            <input type="email" name="email" class="form-control" autocomplete="email">
+                        </label>
+                        <label>
+                            <div>Message</div>
+                            <textarea name="message" class="form-control"></textarea>
+                        </label>
+                        <button type="submit" class="btn btn-secondary">Send</button>
+                    </form>
+                </article>
+            </section>
+        </main>
+        <%- include("modules/global-footer") %> 
+    </body>
+</html>
