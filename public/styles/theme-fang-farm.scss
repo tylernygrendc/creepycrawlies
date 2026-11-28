@@ -10,17 +10,22 @@
     --text-primary: #f4f1f5;
     --text-secondary: #a396a8;
 
-    /* Primary Accents (Rotated 180° to Purple / Violet) */
+    /* Primary Accents */
     --color-primary: #886ba9;
     --color-primary-dark: #654c7e;
-    --color-primary-glow: rgba(136, 107, 169, 0.15);
 
-    /* Secondary & Highlight (Rotated 180° to Lime / Emerald) */
+    /* Secondary & Highlight */
     --color-secondary: #72f4b0;
     --color-secondary-highlight: #46ef5c;
 
     /* UI Feedback */
     --border-color: rgba(136, 107, 169, 0.12);
+
+    /* Links */
+    --color-link: #b79ee0;
+    --color-link-hover: #d8c7f5;
+    --color-link-visited: #947bb8;
+    --color-link-active: #ffffff;
 }
 
 //* Brand Font (Metal Mania)
@@ -187,6 +192,25 @@ body {
     color: var(--text-primary);
 }
 
+.link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    transition: color 0.15s ease-in-out;
+
+    &:visited {
+        color: var(--color-link-visited);
+    }
+
+    &:hover {
+        color: var(--color-link-hover);
+    }
+
+    &:active {
+        color: var(--color-link-active);
+    }
+}
+
 input[type="checkbox"] {
     accent-color: var(--color-secondary);
     width: 1.2rem;
@@ -212,4 +236,9 @@ progress {
     accent-color: var(--color-secondary);
     width: 200px;
     height: 12px;
+}
+
+mark {
+    color: var(--bg-primary);
+    background-color: var(--color-secondary-highlight);
 }
