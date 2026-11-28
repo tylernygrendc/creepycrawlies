@@ -9,17 +9,47 @@
     menu
 </button>
 
+<% const featuredCategories = isFangFarm ? {
+    "Tarantulas": "Tarantulas",
+    "Springtails": "Springtails",
+    "Millipedes": "Millipedes",
+    "Biobasics": "Biobasics",
+} : {
+    "Carnivorous Plants": "Carnivorous%20Plants",
+    "Sundews": "Drosera%20%7C%20Sundews",
+    "Butterworts": "Pinguicula%20%7C%20Butterworts",
+    "Pitcher Plants": "Nepenthes%20%7C%20Pitcher%20Plants",
+    "Terrarium & House Plants": "Terrarium%20&%20House%20Plants",
+} %> 
+
 <nav
     id="nav-primary-navigation"
     aria-label="primary navigation"
     data-expanded="false"
 >
-    <a class="brand-font" href="/">The Fang Farm</a>
+    <a class="brand-font" href="/"><%= brandName %> </a>
     <ul>
-        <li><a href="/catalog/inverts">Inverts</a></li>
-        <li><a href="/catalog/plants">Plants</a></li>
-        <li><a href="/catalog/biobasics">Biobasics</a></li>
+        <% Object.entries(featuredCategories).forEach(([key, value]) => { %>
+            <li><a href="/catalog/<%= value %>"><%= key %></a></li>
+        <% }) %>
+        <li><a href="/care-guides">Care Guides</a></li>
+        <li><a href="/fakes-fundamentals">Art by @Fakes_Fundamentals</a></li>
+        <li><a href="/events">Upcoming Events</a></li>
+        <li><a href="">Visit our Shop</a></li>
+        <li><a href="/contact-us">Contact Us</a></li>
     </ul>
+    <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=61593693526852">
+            <svg role="img" height="24" width="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"></path>
+            </svg>
+        </a>
+        <a href="https://m.me/61593693526852">
+            <svg role="img" height="28" width="28" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.968 2.025C6.355 2.025 2 6.155 2 11.703c0 2.935 1.194 5.451 3.129 7.161c.13.13.226.355.258.549l.032 1.774c.033.548.581.967 1.13.71l2-.872c.128-.032.354-.096.548-.032c.903.226 1.87.42 2.903.42c5.645-.033 10-4.162 10-9.678s-4.387-9.71-10.032-9.71m6 7.452l-2.936 4.613c-.451.71-1.451.968-2.129.42l-2.322-1.775a.7.7 0 0 0-.71 0L6.71 15.09c-.42.322-.968-.194-.678-.645l2.936-4.613c.451-.71 1.451-.968 2.129-.42l2.322 1.775a.7.7 0 0 0 .71 0l3.13-2.42c.483-.193.967.29.709.71"></path>
+            </svg>
+        </a>
+    </div>
 </nav>
 
 <script>
