@@ -33,25 +33,22 @@
     }
 }
 
-/* Primary Button (Olive Theme) */
+/* Primary Button */
 @mixin primary {
     @include base;
     background-color: var(--color-primary);
     color: var(--bg-primary);
     border: 1px solid var(--color-primary);
-    box-shadow: 0 4px 12px var(--color-primary-glow);
 
     &:hover {
         background-color: var(--color-primary-dark);
         border-color: var(--color-primary-dark);
         color: var(--text-primary);
-        transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(140, 169, 107, 0.25);
+        transform: scale(1.025);
     }
 
     &:active {
-        transform: translateY(0);
-        box-shadow: 0 2px 8px var(--color-primary-glow);
+        transform: scale(1);
     }
 }
 
@@ -65,12 +62,10 @@
     );
     color: var(--bg-primary);
     border: 1px solid transparent;
-    box-shadow: 0 4px 14px rgba(244, 114, 182, 0.25);
 
     &:hover {
         filter: brightness(1.1);
-        transform: translateY(-1px);
-        box-shadow: 0 6px 20px rgba(217, 70, 239, 0.35);
+        transform: scale(1.025);
     }
 
     &:active {
