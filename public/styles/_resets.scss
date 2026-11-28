@@ -46,6 +46,11 @@ svg {
     display: block;
     max-width: 100%;
 }
+img,
+picture,
+video {
+    object-fit: cover;
+}
 input,
 button,
 textarea,
