@@ -14,9 +14,15 @@
     "devDependencies": {
         "chalk": "^6.0.1",
         "concurrently": "^10.0.5",
+        "ejs-lint": "^2.0.1",
         "esbuild": "^0.28.2",
         "glob": "^13.0.6",
         "sass": "^1.102.0",
         "ttf2woff2": "^8.0.1"
+    },
+    "allowScripts": {
+        "@parcel/watcher@2.6.0": true,
+        "esbuild@0.28.2": true,
+        "ttf2woff2@8.0.1": true
     }
 }
