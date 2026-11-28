@@ -16,6 +16,7 @@ const appearance = {
         "directions",
         "edit",
         "filter_list",
+        "info",
         "keyboard_arrow_down",
         "keyboard_arrow_left",
         "keyboard_arrow_right",
