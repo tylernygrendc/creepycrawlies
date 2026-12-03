@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Care of <%= invert %> | <%= brandName %></title>
+        <meta
+            name="description"
+            content="How to take care of your <%= invert %>."
+        />
+
+        <!-- open graph card -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="<%= brandName %>" />
+        <meta property="og:site_name" content="<%= brandDomain %>" />
+        <meta property="og:url" content="<%= brandDomain %>/care-guides/inverts/<%= invert %>" />
+        <meta
+            property="og:image"
+            content="<%= brandDomain %>/images/<%= brand %>/og-image.jpg"
+        />
+        <meta
+            property="og:description"
+            content="How to take care of your <%= invert %>."
+        />
+
+        <!-- icons -->
+        <link rel="icon" href="/icons/<%= brand %>/favicon.svg" type="image/svg+xml">
+        
+        <!-- styles -->
+        <link rel="stylesheet" href="<%= themeCss %>" />
+        <link rel="stylesheet" href="/styles/care-guides.css" />
+    </head>
+    <body>
+        <%- include("modules/global-nav") %> <%-
+        include("modules/global-header") %>
+        <main>
+            <header class="display brand-font">Care Guide</header>
+            <article>
+                <h1>Getting Started with <%= invert %></h1>
+
+                <% switch (invert.toLowerCase()) {
+                    case "millipedes": %>
+                        <ul aria-label="care-summary">
+                            <li><i class="icon">height</i>Deep Substrate</li>
+                            <li><i class="icon">humidity_mid</i>Moist Substrate</li>
+                            <li><i class="icon">thermostat</i>70ºF - 78ºF</li>
+                        </ul>
+                        <p>
+                            Millipedes live in, molt in and eat their substrate. Provide a deep, nutrient-rich substrate containing plenty of decaying hardwood and hardwood leaf litter. Flake soil (properly fermented hardwood) is an excellent addition or substrate component for many species. Keep plenty of leaf litter on top and replenish both as they are eaten.
+                        </p>
+                        <h2>Depth</h2>
+                        <p>
+                            Provide enough substrate for your millipede to completely bury itself—deeper is better!
+                            </p>
+                        <h2>Moisture</h2>
+                        <p>
+                            Keep substrate consistently moist, not soggy. Good ventilation and a moisture gradient are ideal. Never allow the entire enclosure to completely dry out.
+                        </p>
+                        <h2>Temperature</h2>
+                        <p>
+                            Around 70–78°F is a good general range for many commonly kept species.
+                        </p>
+                        <h2>Hides</h2>
+                        <p>
+                            Add cork bark, rotten hardwood, moss and lots of hardwood leaves.
+                        </p>
+                        <h2>Food</h2>
+                        <p>
+                            Their edible substrate and decaying leaves are the main course. Supplement occasionally with veggies, mushrooms, fruit and small amounts of protein. Provide a calcium source such as cuttlebone, calcium carbonate, crushed oyster shell or finely crushed baked eggshell. Calcium can be offered separately or lightly mixed into the substrate. Remove fresh foods before they spoil.
+                        </p>
+                        <% break; %>
+                <% } %>
+            </article>
+        </main>
+        <%- include("modules/global-footer") %>
+        <script src="/scripts/care-guides.min.js"></script>
+    </body>
+</html>

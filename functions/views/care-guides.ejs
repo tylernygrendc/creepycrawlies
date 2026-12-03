@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Care Guides | <%= brandName %></title>
+        <meta
+            name="description"
+            content="Free resources from <%= brandName %>."
+        />
+
+        <!-- open graph card -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="<%= brandName %>" />
+        <meta property="og:site_name" content="<%= brandDomain %>" />
+        <meta property="og:url" content="<%= brandDomain %>/care-guides" />
+        <meta
+            property="og:image"
+            content="<%= brandDomain %>/images/<%= brand %>/og-image.jpg"
+        />
+        <meta
+            property="og:description"
+            content="Free resources from <%= brandName %>."
+        />
+
+        <link
+            rel="icon"
+            href="/icons/<%= brand %>/favicon.svg"
+            type="image/svg+xml"
+        />
+        <!-- styles -->
+        <link rel="stylesheet" href="<%= themeCss %>" />
+        <link rel="stylesheet" href="/styles/care-guides.css" />
+    </head>
+    <body>
+        <%- include("modules/global-nav") %> <%-
+        include("modules/global-header") %>
+        <main>
+            <h1 class="display brand-font">Care Guides</h1>
+            <section aria-labelledby="bioactive-resources">
+                <h2 id="bioactive-resources">Self-Sustaining Ecosystems</h2>
+                <ul>
+                    <li><a href="/bioactive">Getting Started with Bioactive</a></li>
+                </ul>
+            </section>
+            <% switch (template.toLowerCase()) {
+                case "plants": %>
+                    <section aria-labelledby="carnivorous-resources">
+                        <h2 id="carnivorous-resources">Getting Started with Carnivorous Plants</h2>
+                        <% const carnivorousPlantsList = [
+                            { genusName: "pinguicula", commonName: "Butterworts" },
+                            { genusName: "drosera", commonName: "Sundews" },
+                            { genusName: "sarracenia", commonName: "North American Pitcher Plants" },
+                            { genusName: "dionaea", commonName: "Venus Flytrap" },
+                            { genusName: "nepenthes", commonName: "Tropical Pitcher Plants" },
+                        ]; %>
+                        <ul>
+                            <% carnivorousPlantsList.forEach(({genusName, commonName}) => { %>
+                                <li><a href="/care-guides/plants/<%= genusName %>"><%= commonName %></a></li>
+                            <% }); %>
+                        </ul>
+                    </section>
+                    <% break;
+                case "inverts": %>
+                    <section aria-labelledby="invert-resources">
+                        <h2 id="invert-resources">Getting Started with Invertebrates</h2>
+                        <% const invertsList = [
+                            "millipedes",
+                        ]; %>
+                        <ul>
+                            <% invertsList.forEach((invert) => { %>
+                                <li><a href="/care-guides/inverts/<%= encodeURI(invert) %>"><%= invert %></a></li>
+                            <% }); %>
+                        </ul>
+                    </section>
+                    <% break; 
+                } %>
+                
+        </main>
+        <%- include("modules/global-footer") %>
+        <script src="/scripts/care-guides.min.js"></script>
+    </body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Care of <%= plantName %> | <%= brandName %></title>
+        <meta
+            name="description"
+            content="How to take care of your <%= plantName %>."
+        />
+
+        <!-- open graph card -->
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="<%= brandName %>" />
+        <meta property="og:site_name" content="<%= brandDomain %>" />
+        <meta property="og:url" content="<%= brandDomain %>/care-guides/plants/<%= plantGenus %>" />
+        <meta
+            property="og:image"
+            content="<%= brandDomain %>/images/<%= brand %>/og-image.jpg"
+        />
+        <meta
+            property="og:description"
+            content="How to take care of your <%= plantName %>."
+        />
+
+        <!-- icons -->
+        <link rel="icon" href="/icons/<%= brand %>/favicon.svg" type="image/svg+xml">
+        
+        <!-- styles -->
+        <link rel="stylesheet" href="<%= themeCss %>" />
+        <link rel="stylesheet" href="/styles/care-guides.css" />
+    </head>
+    <body>
+        <%- include("modules/global-nav") %> <%-
+        include("modules/global-header") %>
+        <main>
+            <header class="display brand-font">Care Guide</header>
+            <article>
+                <h1>Getting Started with <%= plantName %></h1>
+
+                <% switch (plantGenus.toLowerCase()) {
+                    case "pinguicula": %> 
+                        <ul aria-label="care-summary">
+                            <li><i class="icon">brightness_medium</i>Bright, Indirect Light</li>
+                            <li><i class="icon">water_loss</i>Bottom-Water Distilled Only, Keep Moist</li>
+                            <li><i class="icon">humidity_mid</i>Normal Household Humidity (40%)</li>
+                        </ul>
+                        <h2>Light</h2>
+                        <p>
+                            Butterworts love the spotlight—literally. Give them bright, indirect light, like a performer basking in stage glow but avoiding the harsh sun that melts makeup. If they start to look pale or floppy, it's their way of saying, "Encore, please!" Too much direct sun, however, and you'll have a crispy critter rather than a sticky one.
+                        </p>
+
+                        <h2>Water</h2>
+                        <p>
+                            These plants prefer their soil damp, never soggy—think moist cake, not soup. Use distilled water or rainwater, because tap water is the equivalent of a bad hair day for butterworts. Keep the soil slightly moist during the growing season, but let it dry out a day or two between waterings if your butterwort goes dormant. Bottom-water only!
+                        </p>
+
+                        <h2>Food</h2>
+                        <p>
+                            Butterworts aren't shy about their love for snacks. Tiny insects are their delicacy—think of them as the hors d'oeuvres at an endless garden party. If bugs are scarce, they'll manage, but tossing them a treat now and then earns you bonus points in the plant-parent league.
+                        </p>
+
+                        <h2>Dormancy</h2>
+                        <p>
+                            Some butterworts like to take a winter nap—don't worry, they haven't given up on life. During dormancy, their leaves may shrink or look less glamorous, but resist the urge to overwater or overfeed. Reduce watering, move them somewhere cool, and let them snooze—when spring arrives, they'll be back.
+                        </p>
+
+                        <% break; %> 
+                    <% case "drosera": %>
+                        <ul aria-label="care-summary">
+                            <li><i class="icon">brightness_7</i>Full, Direct Light</li>
+                            <li><i class="icon">water_medium</i>Bottom-Water Distilled Only, Keep Damp</li>
+                            <li><i class="icon">humidity_mid</i>Normal Household Humidity (40%)</li>
+                        </ul>
+
+                        <p>
+                            With the right light, water fit for royalty, a bug buffet, and a respect for their beauty sleep, your sundew will treat you to the best insect-catching show in town—one sparkling, sticky trap at a time.
+                        </p>
+
+                        <h2>Light</h2>
+                        <p>
+                            Sundews are true drama queens when it comes to sunlight. They adore bright, direct light, soaking it up like a star power-charging for its next big scene. Too little light and their famous dew drops will vanish, leaving their tentacled leaves looking dull and forlorn. Too much shade and you'll have a plant that's all stick and no sparkle.
+                        </p>
+
+                        <h2>Water</h2>
+                        <p>
+                            These sticky marvels like their soil damp but never swampy. Distilled water or rainwater is the only option, since tap water brings mineral buildup that sundews find terribly unfashionable. Keep the soil consistently moist. Bottom-water only!
+                        </p>
+
+                        <h2>Food</h2>
+                        <p>
+                            Sundews are unapologetic foodies, eagerly trapping tiny insects in glistening droplets. If your home is bug-free, you can offer a tiny snack like dried bloodworms, but don't overdo it; moderation keeps them delightfully sticky, not overwhelmed.
+                        </p>
+
+                        <h2>Dormancy</h2>
+                        <p>
+                            Some sundews love a seasonal snooze, especially temperate varieties. Don't be alarmed if their leaves shrink, go brown, or disappear; it's not a drama exit, just intermission. Water less, keep them cool, and let them rest—soon enough, spring will coax them back, sparkling with dew and ready to dazzle.
+                        </p>
+
+                        <% break; %>  
+                    <% case "sarracenia":%>
+                    <% case "dionaea":%>
+                        <ul aria-label="care-summary">
+                            <li><i class="icon">brightness_7</i>Full, Direct Light</li>
+                            <li><i class="icon">water_full</i>Bog-Style Distilled Only, Keep Soaking</li>
+                            <li><i class="icon">humidity_mid</i>Normal Household Humidity (40%)</li>
+                        </ul>
+
+                        <p>
+                            With the right sunlight, marshy living, a bug buffet, and respect for their seasonal beauty sleep, your Sarracenia will dazzle you as the most theatrical bug-catcher this side of the swamp—one boldly colored, insect-trapping trumpet at a time.
+                        </p>
+
+                        <h2>Light</h2>
+                        <p>
+                            Give them as much direct sunlight as your window, balcony, or backyard can muster. Six or more hours of strong, unfiltered light will have their pitchers standing tall and painted in vibrant shades—anything less, and they'll sulk with floppy, greenish leaves that lack their signature finery.
+                        </p>
+
+                        <h2>Water</h2>
+                        <p>
+                            No diva likes hard minerals in their bathwater, and Sarracenias are no exception. Keep their roots nestled in pure rainwater or distilled water—never tap—minerals are their sworn nemesis. Stand their pots in a saucer of water so the lower half of their roots stay perpetually wet, especially during the growing season. Think: a never-ending spa day in a shallow marsh.
+                        </p>
+
+                        <h2>Food</h2>
+                        <p>
+                            If left to their own devices, Sarracenias will throw an insect banquet with wasps, flies, and all manner of creepy-crawlies tumbling into their tubular pitchers. No bugs at home? No worries! You may occasionally offer a small, dried insect as a treat, but remember: overfeeding is the faux pas of the carnivorous world. Let them hunt for their supper whenever possible.
+                        </p>
+
+                        <h2>Dormancy</h2>
+                        <p>
+                            When the chill sets in, their pitchers will brown, droop, and look a bit tragic, but fear not—it's just their way of recharging for another season in the spotlight. Reduce watering just a smudge, keep them cool, and resist the urge to tidy up every withered leaf. Spring will bring new, flamboyant growth worthy of any center stage.
+                        </p>
+
+                        <% break; %> 
+                    <% case "nepenthes":%>
+                        <ul aria-label="care-summary">
+                            <li>brightness_medium<i class="icon"></i>Bright, Indirect Light</li>
+                            <li><i class="icon">water_loss</i>Top-Water Distilled Only, Until Moist</li>
+                            <li><i class="icon">humidity_high</i>High Humidity (60%)</li>
+                        </ul>
+
+                        <p>
+                            With bright but gentle light, pure water, a steamy atmosphere, and the occasional bug treat, your Nepenthes will reward you with elegant pitchers and a bug-free zone—one stylish, silent trap at a time.
+                        </p>
+
+                        <h2>Light</h2>
+                        <p>
+                            Nepenthes love a bright stage, but not a harsh spotlight. Give them bright, indirect light—think dappled sunlight under a rainforest canopy. Too much direct sun can scorch their leaves, while too little will leave them pale and pitcher-less. If your plant's pitchers are shrinking or disappearing, it's asking for a better seat in the house.
+                        </p>
+
+                        <h2>Water</h2>
+                        <p>
+                            Nepenthes are fussy about their drinks. Use only distilled water or rainwater—tap water is like serving soda at a fancy dinner. Keep their soil moist but never soggy; think a wrung-out sponge, not a mud pie. Water from the top and let excess drain away—no sitting in water trays for these high-flyers.
+                        </p>
+
+                        <h2>Humidity</h2>
+                        <p>
+                            These plants are humidity divas. Aim for 50% humidity or higher— think tropical spa, not desert road trip. If your home is dry, mist them regularly or use a humidity tray. Crispy leaves or shriveled pitchers? That's their way of asking for a little more jungle in their life.
+                        </p>
+
+                        <h2>Food</h2>
+                        <p>
+                            Nepenthes love a good bug drop. Their pitchers are like tiny buffets for ants, flies, and other small insects. If your plant lives indoors and bugs are scarce, you can offer a small insect every few weeks. No need to overfeed—one bug per pitcher is plenty. Never use fertilizer in the pitchers; they prefer their meals au naturel.
+                        </p>
+
+                        <h2>Dormancy</h2>
+                        <p>
+                            Unlike some carnivorous cousins, Nepenthes don't need a winter nap. They grow year-round if kept warm and bright.
+                        </p>
+
+                        <% break; %>
+                <% } %>
+            </article>
+        </main>
+        <%- include("modules/global-footer") %>
+        <script src="/scripts/care-guides.min.js"></script>
+    </body>
+</html>

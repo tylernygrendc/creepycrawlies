@@ -207,14 +207,22 @@ router.get("/events/:eventId", async (req, res, next) => {
             .collection("events")
             .doc(req.params.eventId)
             .get();
+
+        if (!eventSnapshot.exists) {
+            return res.status(404).render("404");
+        }
+
         const event = {
             id: eventSnapshot.id,
             ...(eventSnapshot.data() || {}),
         };
+
+        // update daily
         res.set(
             "Cache-Control",
             "public, max-age=0, s-maxage=86400, stale-while-revalidate=600",
-        ); // updates daily
+        );
+
         res.render("event", {
             event: event,
         });
@@ -225,6 +233,71 @@ router.get("/events/:eventId", async (req, res, next) => {
 
 router.get("/bioactive", async (req, res, next) => {
     res.render("bioactive");
+});
+
+router.get("/care-guides{/:template}{/:identifier}", async (req, res, next) => {
+    try {
+        const template = req.params?.template
+            ? decodeURIComponent(req.params.template)
+            : undefined;
+        const identifier = req.params?.identifier
+            ? decodeURIComponent(req.params.identifier)
+            : undefined;
+
+        // update daily
+        res.set(
+            "Cache-Control",
+            "public, max-age=0, s-maxage=86400, stale-while-revalidate=600",
+        );
+
+        if (!template) {
+            res.render("care-guides", {
+                template: res.locals.isFangFarm ? "inverts" : "plants",
+            });
+        } else if (!identifier) {
+            res.render("care-guides", {
+                template: template,
+            });
+        } else {
+            switch (template) {
+                case "plants":
+                    const commonNameLookup = {
+                        pinguicula: "Butterworts",
+                        drosera: "Sundews",
+                        sarracenia: "North American Pitcher Plants",
+                        dionaea: "Venus Flytrap",
+                        nepenthes: "Tropical Pitcher Plants",
+                    };
+
+                    const plantName =
+                        commonNameLookup[identifier.toLowerCase()];
+
+                    if (!plantName) res.status(404).render("404");
+                    else
+                        res.render("plant-care-guide", {
+                            plantGenus: identifier,
+                            plantName: plantName,
+                        });
+
+                    break;
+                case "inverts":
+                    const validInverts = ["millipedes"];
+                    console.log(validInverts[0], identifier.toLowerCase());
+                    if (!validInverts.includes(identifier.toLowerCase()))
+                        res.status(404).render("404");
+                    else
+                        res.render("invert-care-guide", {
+                            invert: identifier,
+                        });
+                    break;
+                default:
+                    res.redirect("/care-guides");
+                    break;
+            }
+        }
+    } catch (error) {
+        next(error);
+    }
 });
 
 export default router;
