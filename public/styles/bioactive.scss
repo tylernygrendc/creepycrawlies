@@ -1,0 +1,37 @@
+@use "_typography" as typography;
+@use "_resets";
+@use "_button";
+@use "_form-control";
+@use "_table";
+@use "_toast";
+@use "_badge";
+@use "_global-nav";
+@use "_global-header";
+@use "_global-footer";
+
+main {
+    padding: 16px 0 16px 16px;
+    & > header {
+        max-width: 70%;
+        margin-bottom: 1rem;
+    }
+}
+
+article {
+    h1 {
+        margin-bottom: 1rem;
+        @include typography.headline;
+    }
+    h2 {
+        margin: 1rem 1rem 1rem 0;
+        @include typography.title;
+    }
+    p {
+        margin: 1rem 1rem 1rem 0;
+        @include typography.body;
+        line-height: 1.5;
+    }
+    strong {
+        color: var(--color-secondary-highlight);
+    }
+}
