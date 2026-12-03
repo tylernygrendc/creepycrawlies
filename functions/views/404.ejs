@@ -3,15 +3,22 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>The Fang Farm</title>
+        <title><%= brandName %></title>
+        <link
+            rel="icon"
+            href="/icons/<%= brand %>/favicon.svg"
+            type="image/svg+xml"
+        />
         <!-- styles -->
-        <link rel="stylesheet" href="<%= themeCss %>">
+        <link rel="stylesheet" href="<%= themeCss %>" />
     </head>
     <body>
         <h1>404 Not Found</h1>
         <p></p>
         <nav>
-            <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
+            <a href="javascript:history.back()" class="btn btn-secondary"
+                >Back</a
+            >
             <a href="/" class="btn btn-primary">Go Home</a>
         </nav>
     </body>
