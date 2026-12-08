@@ -98,7 +98,7 @@ router.get("/catalog{/:categoryName}", async (req, res, next) => {
             query = query.where(
                 "categories",
                 "array-contains",
-                decodeURIComponent(req.params.categoryName),
+                categoryName.toLowerCase(),
             );
         }
 
@@ -113,6 +113,7 @@ router.get("/catalog{/:categoryName}", async (req, res, next) => {
             "Cache-Control",
             "public, max-age=300, s-maxage=600, stale-while-revalidate=3600",
         ); // updates every 10 minutes
+
         res.render("catalog", {
             categoryName: categoryName,
             items: items,
