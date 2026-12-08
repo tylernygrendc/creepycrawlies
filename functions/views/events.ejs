@@ -37,7 +37,6 @@
                         return acc;
                     }, {});
                 %>
-                <% console.log(groupedEvents) %> 
                 <% for (const [month, monthEvents] of Object.entries(groupedEvents)) { %>
                     <li>
                         <h2><%= month %></h2>
@@ -49,16 +48,14 @@
                                         <h3><%= event.title %></h3>
                                         <p><%= event.description %></p>
                                         <ul>
-                                            <li>
-                                                <i class="icon">location_on</i>
+                                            <li data-before-icon="location_on">
                                                 <span><%= event.location %></span>
                                             </li>  
-                                            <li>
+                                            <li data-before-icon="schedule">
                                                 <% const start = new Date(Number(event.start.seconds) * 1000) %>
                                                 <% const end = new Date(Number(event.end.seconds) * 1000) %>
                                                 <% const singleDay = isNaN(end.getTime()) || start.getDate() === end.getDate() %>
                                                 <% const sameMonth = !singleDay && start && end && start.getMonth() === end.getMonth() %>
-                                                <i class="icon">schedule</i> 
                                                 <% if (!isNaN(start.getTime()) && singleDay) { %>
                                                     <span>
                                                         <time datetime="<%= start.toISOString() %>">
@@ -82,14 +79,12 @@
                                                     </span>
                                                 <% } %>
                                             </li>
-                                            <li>
-                                                <i class="icon">directions</i>
-                                                <a href="<%= event.mapsLink %>" ><%= event.street %> <wbr><%= event.city %>, <%= event.state %> <%= event.zip %></a>
+                                            <li data-before-icon="directions">
+                                                <a class="link" href="<%= event.mapsLink %>" ><%= event.street %> <wbr><%= event.city %>, <%= event.state %> <%= event.zip %></a>
                                             </li>
                                             <% if (event?.website) { %>
-                                                <li>
-                                                    <i class="icon">link</i>
-                                                    <a href="<%= event.website %>">
+                                                <li data-before-icon="link">
+                                                    <a class="link" href="<%= event.website %>">
                                                         <%= event.website.replace(/^(https?:\/\/)?|\/$|\?.*/g, "")%>
                                                     </a>
                                                 </li>
@@ -120,7 +115,6 @@
                 <% } %>
             </ol>
         </main>
-        <%- include("modules/global-footer")  %> 
         <script src="/scripts/events.min.js"></script>
     </body>
 </html>
