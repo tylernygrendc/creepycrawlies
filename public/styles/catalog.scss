@@ -7,10 +7,18 @@
 @use "_badge";
 @use "_global-nav";
 @use "_global-header";
-@use "_global-footer";
+
+main {
+    padding-bottom: 96px;
+}
 
 main header {
     padding: 16px 10svw 16px 10svw;
+
+    h1 {
+        max-width: 70%;
+        margin-bottom: 1rem;
+    }
 
     form {
         margin-top: 16px;

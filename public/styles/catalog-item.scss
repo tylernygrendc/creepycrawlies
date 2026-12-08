@@ -7,10 +7,9 @@
 @use "_badge";
 @use "_global-nav";
 @use "_global-header";
-@use "_global-footer";
 
 main {
-    padding: 16px 0 16px 16px;
+    padding: 16px 0 96px 16px;
     & > header {
         max-width: 70%;
         h1 {

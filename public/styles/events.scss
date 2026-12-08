@@ -7,7 +7,6 @@
 @use "_badge";
 @use "_global-nav";
 @use "_global-header";
-@use "_global-footer";
 
 main {
     padding: 16px;
@@ -20,7 +19,7 @@ main {
     li {
         h2 {
             @include typography.label-large;
-            padding: 0 0 8px 4px;
+            padding-bottom: 8px;
             border-bottom: 1px solid var(--border-color);
             margin: 16px 0;
         }
@@ -28,11 +27,12 @@ main {
 }
 
 .event-card {
-    margin-left: 16px;
-    width: 400px;
-    max-width: 90svw;
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 16px;
+
     h3 {
-        margin: 16px 0 8px 0;
+        margin-bottom: 16px;
         @include typography.headline-small;
     }
     p {
@@ -40,24 +40,20 @@ main {
         @include typography.body;
     }
     ul {
-        margin-left: 8px;
+        grid-auto-rows: 32px;
+        gap: 8px;
         li {
             display: flex;
-            align-items: start;
-            padding: 0.125rem;
-            gap: 0.5rem;
+            align-items: center;
+            position: relative;
             @include typography.body;
             text-wrap: pretty;
-            a {
-                color: var(--text-secondary);
-                text-underline-offset: 2px;
-            }
         }
     }
     .actions {
         display: flex;
         align-items: center;
-        margin-top: 8px;
+        margin: 16px 0;
         gap: 8px;
     }
 }
