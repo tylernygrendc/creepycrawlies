@@ -22,7 +22,7 @@
     ],
     "hosting": [
         {
-            "target": "public-site",
+            "site": "thefangfarm",
             "public": "public",
             "ignore": [
                 "firebase.json",
@@ -49,7 +49,55 @@
             ]
         },
         {
-            "target": "admin-site",
+            "site": "thegorygarden",
+            "public": "public",
+            "ignore": [
+                "firebase.json",
+                "**/.*",
+                "**/node_modules/**",
+                "**/*.scss",
+                "**/*.sass",
+                "**/*.ts",
+                "**/*.mjs",
+                "**/*.map",
+                "**/*!(min).js"
+            ],
+            "rewrites": [
+                {
+                    "source": "/catalog_images/**",
+                    "cloudStorage": {
+                        "bucket": "thepodpro.appspot.com"
+                    }
+                },
+                {
+                    "source": "/**",
+                    "function": "publicApp"
+                }
+            ]
+        },
+        {
+            "site": "admin-thefangfarm",
+            "public": "public",
+            "ignore": [
+                "firebase.json",
+                "**/.*",
+                "**/node_modules/**",
+                "**/*.scss",
+                "**/*.sass",
+                "**/*.ts",
+                "**/*.mjs",
+                "**/*.map",
+                "**/*!(min).js"
+            ],
+            "rewrites": [
+                {
+                    "source": "/**",
+                    "function": "adminApp"
+                }
+            ]
+        },
+        {
+            "site": "admin-thegorygarden",
             "public": "public",
             "ignore": [
                 "firebase.json",

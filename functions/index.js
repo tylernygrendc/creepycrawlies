@@ -46,7 +46,7 @@ const brandDetectionMiddleware = (req, res, next) => {
     if (host.includes("thefangfarm")) {
         req.brand = "fangfarm";
     } else {
-        req.brand = "fangfarm"; // TODO change to gorygarden before delpoyment
+        req.brand = "gorygarden";
     }
 
     // Expose brand info and theme stylesheet to res.locals for EJS templates
