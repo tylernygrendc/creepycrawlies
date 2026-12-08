@@ -129,5 +129,5 @@ publicExpressApp.use(errorHandler);
 adminExpressApp.use(errorHandler);
 
 // Export the Express apps as Cloud Functions
-export const publicApp = onRequest(publicExpressApp);
-export const adminApp = onRequest(adminExpressApp);
+export const publicApp = onRequest({ invoker: "public" }, publicExpressApp);
+export const adminApp = onRequest({ invoker: "public" }, adminExpressApp);
