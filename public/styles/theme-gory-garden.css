@@ -57,7 +57,7 @@
   font-weight: 100 700;
   font-display: block;
 }
-.icon {
+.icon, [data-after-icon]::after, [data-before-icon]::before {
   font-family: "Material Symbols" !important;
   font-weight: normal;
   font-style: normal;
@@ -73,6 +73,30 @@
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   font-feature-settings: "liga";
+}
+
+[data-before-icon] {
+  position: relative;
+  padding-left: 48px !important;
+}
+[data-before-icon]::before {
+  content: attr(data-before-icon);
+  position: absolute;
+  top: min(50%, 24px);
+  left: 24px;
+  translate: -50% -50%;
+}
+
+[data-after-icon] {
+  position: relative;
+  padding-left: 48px !important;
+}
+[data-after-icon]::after {
+  content: attr(data-after-icon);
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  translate: -50% -50%;
 }
 
 @font-face {
