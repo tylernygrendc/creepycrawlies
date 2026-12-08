@@ -92,6 +92,34 @@
     font-feature-settings: "liga";
 }
 
+[data-before-icon] {
+    $allowed-width: 48px;
+    position: relative;
+    padding-left: $allowed-width !important;
+    &::before {
+        content: attr(data-before-icon);
+        @extend .icon;
+        position: absolute;
+        top: min(50%, $allowed-width / 2);
+        left: $allowed-width / 2;
+        translate: -50% -50%;
+    }
+}
+
+[data-after-icon] {
+    $allowed-width: 48px;
+    position: relative;
+    padding-left: $allowed-width !important;
+    &::after {
+        content: attr(data-after-icon);
+        @extend .icon;
+        position: absolute;
+        top: 50%;
+        left: $allowed-width / 2;
+        translate: -50% -50%;
+    }
+}
+
 //* Body Font (Cabin)
 
 @font-face {
