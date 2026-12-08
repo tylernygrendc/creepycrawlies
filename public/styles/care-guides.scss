@@ -67,16 +67,15 @@ main {
             margin-bottom: 8px;
             gap: 12px;
         }
-        &:has(p) {
-            border-bottom: solid 1px var(--border-color);
-            :last-child {
-                margin-bottom: 24px;
-            }
-        }
+    }
+    &:has(p) ul {
+        border-bottom: solid 1px var(--border-color);
+        padding-bottom: 16px;
+        margin-bottom: 16px;
     }
     p {
-        margin: 0;
+        margin: 8px 0;
         @include typography.label;
-        max-width: min(80%, 520px);
+        width: 100%;
     }
 }

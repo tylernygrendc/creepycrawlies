@@ -991,19 +991,18 @@ main > article p {
   margin-bottom: 8px;
   gap: 12px;
 }
-.care-summary ul:has(p) {
+.care-summary:has(p) ul {
   border-bottom: solid 1px var(--border-color);
-}
-.care-summary ul:has(p) :last-child {
-  margin-bottom: 24px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
 }
 .care-summary p {
-  margin: 0;
+  margin: 8px 0;
   font-size: 0.75rem;
   line-height: 1rem;
   font-weight: 500;
   letter-spacing: 0.5px;
-  max-width: min(80%, 520px);
+  width: 100%;
 }
 
 /*# sourceMappingURL=care-guides.css.map */
