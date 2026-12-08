@@ -100,8 +100,8 @@
         content: attr(data-before-icon);
         @extend .icon;
         position: absolute;
-        top: min(50%, $allowed-width / 2);
-        left: $allowed-width / 2;
+        top: min(50%, calc($allowed-width / 2));
+        left: calc($allowed-width / 2);
         translate: -50% -50%;
     }
 }
@@ -115,83 +115,93 @@
         @extend .icon;
         position: absolute;
         top: 50%;
-        left: $allowed-width / 2;
+        left: calc($allowed-width / 2);
         translate: -50% -50%;
     }
 }
 
-//* Body Font (EB Garamond)
+//* Body Font (Cabin)
 
 @font-face {
-    font-family: "EB Garamond";
-    src: url("../fonts/EBGaramond-Regular.woff2") format("woff2");
+    font-family: "Cabin";
+    src: url("../fonts/Cabin-Regular.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "EB Garamond";
-    src: url("../fonts/EBGaramond-Bold.woff2") format("woff2");
+    font-family: "Cabin";
+    src: url("../fonts/Cabin-Bold.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "EB Garamond";
-    src: url("../fonts/EBGaramond-Italic.woff2") format("woff2");
+    font-family: "Cabin";
+    src: url("../fonts/Cabin-Italic.woff2") format("woff2");
     font-weight: 400;
     font-style: italic;
     font-display: swap;
 }
 
-/* 1. Windows Fallback (Georgia / Times New Roman) */
+/* 1. Windows Fallback */
 @font-face {
-    font-family: "EB Garamond Fallback Windows";
-    src: local("Georgia"), local("Times New Roman");
-    size-adjust: 83.1%;
-    ascent-override: 100.7%;
-    descent-override: 29.8%;
+    font-family: "Cabin Fallback Arial";
+    src: local("Arial");
+    size-adjust: 94.49%;
+    ascent-override: 102.13%;
+    descent-override: 26.46%;
     line-gap-override: 0%;
 }
 
-/* 2. macOS / iOS Fallback (Georgia / Times) */
+/* 2. macOS Fallback */
 @font-face {
-    font-family: "EB Garamond Fallback Apple";
-    src: local("Georgia"), local("Times");
-    size-adjust: 83.1%;
-    ascent-override: 100.7%;
-    descent-override: 29.8%;
+    font-family: "Cabin Fallback Helvetica";
+    src: local("Helvetica");
+    size-adjust: 98.41%;
+    ascent-override: 98.06%;
+    descent-override: 25.4%;
     line-gap-override: 0%;
 }
 
-/* 3. Android Fallback (Noto Serif / Roboto Serif) */
+/* 3. iOS Fallback (San Francisco) */
 @font-face {
-    font-family: "EB Garamond Fallback Android";
-    src: local("Noto Serif"), local("Roboto Serif"), local("Droid Serif");
-    size-adjust: 84.5%;
-    ascent-override: 99.2%;
-    descent-override: 28.5%;
+    font-family: "Cabin Fallback iOS";
+    src: local("-apple-system"), local("BlinkMacSystemFont");
+    size-adjust: 98.11%;
+    ascent-override: 97.85%;
+    descent-override: 25.48%;
     line-gap-override: 0%;
 }
 
-/* 4. Linux Fallback (Liberation Serif) */
+/* 4. Android Fallback (Roboto) */
 @font-face {
-    font-family: "EB Garamond Fallback Linux";
-    src: local("Liberation Serif");
-    size-adjust: 83.5%;
-    ascent-override: 100.5%;
-    descent-override: 29.6%;
+    font-family: "Cabin Fallback Android";
+    src: local("Roboto"), local("Roboto-Regular");
+    size-adjust: 94.88%;
+    ascent-override: 101.71%;
+    descent-override: 26.35%;
+    line-gap-override: 0%;
+}
+
+/* 5. Linux Fallback */
+@font-face {
+    font-family: "Cabin Fallback Linux";
+    src: local("Liberation Sans");
+    size-adjust: 95.34%;
+    ascent-override: 101.22%;
+    descent-override: 26.22%;
     line-gap-override: 0%;
 }
 
 body,
 .body-font {
     font-family:
-        "EB Garamond", "EB Garamond Fallback Apple",
-        "EB Garamond Fallback Windows", "EB Garamond Fallback Android",
-        "EB Garamond Fallback Linux", serif;
+        "Cabin", "Cabin Fallback iOS", "Cabin Fallback Android",
+        "Cabin Fallback Arial", "Cabin Fallback Helvetica",
+        "Cabin Fallback Linux", system-ui, sans-serif;
 }
 
 *:focus {
@@ -210,7 +220,7 @@ body {
     color: var(--text-primary);
 }
 
-a {
+.link {
     color: var(--color-link);
     text-decoration: underline;
     text-underline-offset: 0.2em;
