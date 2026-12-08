@@ -282,7 +282,6 @@ router.get("/care-guides{/:template}{/:identifier}", async (req, res, next) => {
                     break;
                 case "inverts":
                     const validInverts = ["millipedes"];
-                    console.log(validInverts[0], identifier.toLowerCase());
                     if (!validInverts.includes(identifier.toLowerCase()))
                         res.status(404).render("404");
                     else

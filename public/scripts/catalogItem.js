@@ -37,7 +37,6 @@ variationSelector.addEventListener("change", (e) => {
     // update hidden input fields
     Object.entries({ ...selectedVariation.dataset }).forEach(
         ([name, value]) => {
-            console.log(name, value);
             const hiddenInput = form.querySelector(`input[name="${name}"]`);
             if (hiddenInput) hiddenInput.value = value;
         },
