@@ -40,25 +40,28 @@
 
                 <% switch (invert.toLowerCase()) {
                     case "millipedes": %>
-                        <ul aria-label="care-summary">
-                            <li><i class="icon">height</i>Deep Substrate</li>
-                            <li><i class="icon">humidity_mid</i>Moist Substrate</li>
-                            <li><i class="icon">thermostat</i>70ºF - 78ºF</li>
-                        </ul>
-                        <p>
-                            Millipedes live in, molt in and eat their substrate. Provide a deep, nutrient-rich substrate containing plenty of decaying hardwood and hardwood leaf litter. Flake soil (properly fermented hardwood) is an excellent addition or substrate component for many species. Keep plenty of leaf litter on top and replenish both as they are eaten.
-                        </p>
+                        <div class="care-summary">
+                            <div id="care-summary-label" class="label-large">Care Summary</div>
+                            <ul aria-labelledby="care-summary-label">
+                                <li data-before-icon="height">Deep Substrate</li>
+                                <li data-before-icon="thermometer">70ºF - 78ºF</li>
+                                <li data-before-icon="humidity_mid">Moist Substrate, Not Soggy</li>
+                                <li data-before-icon="star">Substrate is Food!</li>
+                                <li data-before-icon="dangerous">Do Not Dig Up!</li>
+                            </ul>
+                            <p data-before-icon="info">This is a general guide for millipedes. Tropical species, pill millipedes, and other specialty species may have different requirements. Please <a class="link" href="">ask us</a> about your specific species!</p>
+                        </div>
                         <h2>Depth</h2>
                         <p>
-                            Provide enough substrate for your millipede to completely bury itself—deeper is better!
-                            </p>
+                            Millipedes live in, molt in, and eat their substrate. Provide a deep, nutrient-rich substrate containing plenty of decaying hardwood and hardwood leaf litter. Ensure that your millipedes can completely bury themselves. Deeper is better! Never use chemcially treated substrate or components. Flake soil (properly fermented hardwood) is an excellent addition for for many species. Keep plenty of leaf litter on top and replenish both as they are eaten.
+                        </p>
                         <h2>Moisture</h2>
                         <p>
-                            Keep substrate consistently moist, not soggy. Good ventilation and a moisture gradient are ideal. Never allow the entire enclosure to completely dry out.
+                            Keep substrate consistently moist, not soggy. Never allow the entire enclosure to completely dry out, but take care not to turn it into a swamp either! Good ventilation and a moisture gradient are ideal.
                         </p>
                         <h2>Temperature</h2>
                         <p>
-                            Around 70–78°F is a good general range for many commonly kept species.
+                            Around 70–78°F is a good general range for many commonly kept species. Tropical species, pill millipedes, and other specialty species may have different requirements. Please <a class="link" href="">ask us</a> about your specific species!
                         </p>
                         <h2>Hides</h2>
                         <p>
@@ -68,11 +71,19 @@
                         <p>
                             Their edible substrate and decaying leaves are the main course. Supplement occasionally with veggies, mushrooms, fruit and small amounts of protein. Provide a calcium source such as cuttlebone, calcium carbonate, crushed oyster shell or finely crushed baked eggshell. Calcium can be offered separately or lightly mixed into the substrate. Remove fresh foods before they spoil.
                         </p>
+                        <p data-before-icon="warning">
+                            Do not rely on veggies as their main diet!
+                        </p>
+                        <h2>Cohabitation</h2>
+                        <p>
+                            Isopods & millipedes can coexist, but we don’t recommend them as a millipede cleanup crew. Isopods may disturb or feed on vulnerable millipedes during molts and can potentially interfere with eggs or babies. Springtails are our preferred cleanup crew. If you choose to house isopods and millipedes together, use a well-fed, less proteinaggressive isopod species, provide plenty of space and food and understand that there is still some risk— especially if you’re trying to breed your millipedes.
+                        </p>
+                        <a class="btn btn-secondary" data-before-icon="info" href="/bioactive">Creating a Bioactive Ecosystem</a>
                         <% break; %>
                 <% } %>
             </article>
         </main>
-        <%- include("modules/global-footer") %>
+        
         <script src="/scripts/care-guides.min.js"></script>
     </body>
 </html>

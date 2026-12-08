@@ -13,7 +13,7 @@
         <meta property="og:type" content="website" />
         <meta property="og:title" content="<%= brandName %>" />
         <meta property="og:site_name" content="<%= brandDomain %>" />
-        <meta property="og:url" content="<%= brandDomain %>/care-guides/plants/<%= plantGenus %>" />
+        <meta property="og:url" content="<%= brandDomain %>/care-guides/plants/<%= plantGenus.toLowerCase() %>" />
         <meta
             property="og:image"
             content="<%= brandDomain %>/images/<%= brand %>/og-image.jpg"
@@ -40,11 +40,14 @@
 
                 <% switch (plantGenus.toLowerCase()) {
                     case "pinguicula": %> 
-                        <ul aria-label="care-summary">
-                            <li><i class="icon">brightness_medium</i>Bright, Indirect Light</li>
-                            <li><i class="icon">water_loss</i>Bottom-Water Distilled Only, Keep Moist</li>
-                            <li><i class="icon">humidity_mid</i>Normal Household Humidity (40%)</li>
-                        </ul>
+                        <div class="care-summary">
+                            <div id="care-summary-label" class="label-large">Care Summary</div>
+                            <ul aria-labelledby="care-summary-label">
+                                <li data-before-icon="brightness_medium">Bright, Indirect Light</li>
+                                <li data-before-icon="water_loss">Bottom-Water Distilled Only, Keep Moist</li>
+                                <li data-before-icon="humidity_mid">Normal Household Humidity (40%)</li>
+                            </ul>
+                        </div>
                         <h2>Light</h2>
                         <p>
                             Butterworts love the spotlight—literally. Give them bright, indirect light, like a performer basking in stage glow but avoiding the harsh sun that melts makeup. If they start to look pale or floppy, it's their way of saying, "Encore, please!" Too much direct sun, however, and you'll have a crispy critter rather than a sticky one.
@@ -67,11 +70,14 @@
 
                         <% break; %> 
                     <% case "drosera": %>
-                        <ul aria-label="care-summary">
-                            <li><i class="icon">brightness_7</i>Full, Direct Light</li>
-                            <li><i class="icon">water_medium</i>Bottom-Water Distilled Only, Keep Damp</li>
-                            <li><i class="icon">humidity_mid</i>Normal Household Humidity (40%)</li>
-                        </ul>
+                        <div class="care-summary">
+                            <div id="care-summary-label" class="label-large">Care Summary</div>
+                            <ul aria-labelledby="care-summary-label">
+                                <li data-before-icon="brightness_7">Full, Direct Light</li>
+                                <li data-before-icon="water_medium">Bottom-Water Distilled Only, Keep Damp</li>
+                                <li data-before-icon="humidity_mid">Normal Household Humidity (40%)</li>
+                            </ul>
+                        </div>
 
                         <p>
                             With the right light, water fit for royalty, a bug buffet, and a respect for their beauty sleep, your sundew will treat you to the best insect-catching show in town—one sparkling, sticky trap at a time.
@@ -100,11 +106,14 @@
                         <% break; %>  
                     <% case "sarracenia":%>
                     <% case "dionaea":%>
-                        <ul aria-label="care-summary">
-                            <li><i class="icon">brightness_7</i>Full, Direct Light</li>
-                            <li><i class="icon">water_full</i>Bog-Style Distilled Only, Keep Soaking</li>
-                            <li><i class="icon">humidity_mid</i>Normal Household Humidity (40%)</li>
-                        </ul>
+                        <div class="care-summary">
+                            <div id="care-summary-label" class="label-large">Care Summary</div>
+                            <ul aria-labelledby="care-summary-label">
+                                <li data-before-icon="brightness_7">Full, Direct Light</li>
+                                <li data-before-icon="water_full">Bog-Style Distilled Only, Keep Soaking</li>
+                                <li data-before-icon="humidity_mid">Normal Household Humidity (40%)</li>
+                            </ul>
+                        </div>
 
                         <p>
                             With the right sunlight, marshy living, a bug buffet, and respect for their seasonal beauty sleep, your Sarracenia will dazzle you as the most theatrical bug-catcher this side of the swamp—one boldly colored, insect-trapping trumpet at a time.
@@ -132,11 +141,14 @@
 
                         <% break; %> 
                     <% case "nepenthes":%>
-                        <ul aria-label="care-summary">
-                            <li>brightness_medium<i class="icon"></i>Bright, Indirect Light</li>
-                            <li><i class="icon">water_loss</i>Top-Water Distilled Only, Until Moist</li>
-                            <li><i class="icon">humidity_high</i>High Humidity (60%)</li>
-                        </ul>
+                        <div class="care-summary">
+                            <div id="care-summary-label" class="label-large">Care Summary</div>
+                            <ul aria-labelledby="care-summary-label">
+                                <li data-before-icon="brightness_medium">Bright, Indirect Light</li>
+                                <li data-before-icon="water_loss">Top-Water Distilled Only, Until Moist</li>
+                                <li data-before-icon="humidity_high">High Humidity (60%)</li>
+                            </ul>
+                        </div>
 
                         <p>
                             With bright but gentle light, pure water, a steamy atmosphere, and the occasional bug treat, your Nepenthes will reward you with elegant pitchers and a bug-free zone—one stylish, silent trap at a time.
@@ -171,7 +183,7 @@
                 <% } %>
             </article>
         </main>
-        <%- include("modules/global-footer") %>
+        
         <script src="/scripts/care-guides.min.js"></script>
     </body>
 </html>
