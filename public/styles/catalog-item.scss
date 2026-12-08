@@ -25,6 +25,7 @@ main {
     gap: 8px;
     margin: 16px 0;
     overflow-x: scroll;
+    scrollbar-width: none;
 
     img {
         aspect-ratio: 1/1;

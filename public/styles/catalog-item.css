@@ -945,6 +945,7 @@ main > header h1 {
   gap: 8px;
   margin: 16px 0;
   overflow-x: scroll;
+  scrollbar-width: none;
 }
 #component-gallery img {
   aspect-ratio: 1/1;
