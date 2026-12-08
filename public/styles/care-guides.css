@@ -928,31 +928,82 @@ tbody tr:last-child td {
   align-self: center;
 }
 
-#global-footer {
-  width: 100%;
-  padding-bottom: 64px;
-}
-#global-footer .content {
-  display: grid;
-  grid-template-columns: 1fr min-content;
-  margin: 0 auto;
-  padding: 16px;
-  gap: 16px;
-}
-#global-footer address {
-  line-height: 1.5;
-}
-#global-footer address strong {
-  font-size: 1.25em;
-  font-weight: normal;
-}
-
 main {
-  padding: 16px 0 16px 16px;
+  container-type: inline-size;
+  padding: 16px 0 96px 16px;
 }
-main > header {
+main > header, main > h1 {
   max-width: 70%;
   margin-bottom: 1rem;
+}
+main > article {
+  max-width: min(800px, 100%);
+  margin-top: 48px;
+}
+@container (width > 800px) {
+  main > article {
+    margin: 48px auto 0 min(50% - 400px, 100px);
+  }
+}
+main > article h2 {
+  width: 90%;
+  margin: 1rem 1rem 1rem 0;
+  padding-bottom: 0.5rem;
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0px;
+  border-bottom: solid 1px var(--border-color);
+}
+main > article p {
+  margin: 1rem 1rem 1rem 0;
+  padding-left: 4px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.25px;
+  line-height: 1.5;
+  max-width: 560px;
+}
+
+.resource-list {
+  display: grid;
+  gap: 4px;
+  margin: 16px 0 32px 0;
+}
+
+.care-summary {
+  position: relative;
+  width: 440px;
+  max-width: 95%;
+  margin: 16px 16px 16px 0;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--bg-secondary);
+  border: solid 1px var(--border-color);
+}
+.care-summary ul {
+  margin-top: 16px;
+}
+.care-summary ul li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+.care-summary ul:has(p) {
+  border-bottom: solid 1px var(--border-color);
+}
+.care-summary ul:has(p) :last-child {
+  margin-bottom: 24px;
+}
+.care-summary p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  max-width: min(80%, 520px);
 }
 
 /*# sourceMappingURL=care-guides.css.map */

@@ -7,12 +7,76 @@
 @use "_badge";
 @use "_global-nav";
 @use "_global-header";
-@use "_global-footer";
 
 main {
-    padding: 16px 0 16px 16px;
-    & > header {
+    container-type: inline-size;
+    padding: 16px 0 96px 16px;
+
+    & > header,
+    & > h1 {
         max-width: 70%;
         margin-bottom: 1rem;
+    }
+
+    & > article {
+        max-width: min(800px, 100%);
+        margin-top: 48px;
+
+        @container (width > 800px) {
+            margin: 48px auto 0 min(calc(50% - 400px), 100px);
+        }
+
+        h2 {
+            width: 90%;
+            margin: 1rem 1rem 1rem 0;
+            padding-bottom: 0.5rem;
+            @include typography.title-large;
+            border-bottom: solid 1px var(--border-color);
+        }
+
+        p {
+            margin: 1rem 1rem 1rem 0;
+            padding-left: 4px;
+            @include typography.body;
+            line-height: 1.5;
+            max-width: 560px;
+        }
+    }
+}
+
+.resource-list {
+    display: grid;
+    gap: 4px;
+    margin: 16px 0 32px 0;
+}
+
+.care-summary {
+    position: relative;
+    width: 440px;
+    max-width: 95%;
+    margin: 16px 16px 16px 0;
+    padding: 16px;
+    border-radius: 16px;
+    background-color: var(--bg-secondary);
+    border: solid 1px var(--border-color);
+    ul {
+        margin-top: 16px;
+        li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            gap: 12px;
+        }
+        &:has(p) {
+            border-bottom: solid 1px var(--border-color);
+            :last-child {
+                margin-bottom: 24px;
+            }
+        }
+    }
+    p {
+        margin: 0;
+        @include typography.label;
+        max-width: min(80%, 520px);
     }
 }
